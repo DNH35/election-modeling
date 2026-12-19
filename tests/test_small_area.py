@@ -11,6 +11,6 @@ def test_shrinkage_beats_raw_precinct_averages(worlds):
         est = precinct_shares(data["poll"], data["voter_file"]).reindex(truth.index)
         assert not est.isna().any().any()
         raw = raw_precinct_shares(data["poll"], truth.index.to_numpy())
-        assert np.allclose(raw.sum(1), 1)
+        assert np.allclose(raw.sum(axis=1), 1)
         ratios.append(rmse(est, truth) / rmse(raw, truth))
     assert np.mean(ratios) < 0.6

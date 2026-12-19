@@ -43,12 +43,12 @@ def design_matrix(df: pd.DataFrame) -> np.ndarray:
 
 def encode_votes(votes: pd.Series) -> np.ndarray:
     """Candidate names -> integer codes in CANDIDATES order."""
-    return votes.map(CANDIDATES.index).to_numpy()
+    return votes.map(CANDIDATES.index).to_numpy(copy=True)
 
 
 def vote_shares(votes: pd.Series) -> np.ndarray:
     """Share of each candidate among ``votes`` (CANDIDATES order)."""
-    return votes.value_counts(normalize=True).reindex(CANDIDATES, fill_value=0).to_numpy()
+    return votes.value_counts(normalize=True).reindex(CANDIDATES, fill_value=0).to_numpy(copy=True)
 
 
 def minimize_lbfgs(params: list[torch.Tensor], loss_fn: Callable[[], torch.Tensor],
